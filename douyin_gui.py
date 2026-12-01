@@ -13,6 +13,7 @@ from douyin_core import (
     convert_to_audio_file,
     download_stream_with_fallback,
     extract_urls_from_text,
+    get_app_base_dir,
     mux_video_and_audio,
     resolve_aweme_id,
     unique_output_path,
@@ -349,7 +350,7 @@ class DouyinDownloaderGUI(QMainWindow):
         self.setWindowTitle("抖音无水印视频解析 & 音频提取工具 — By Kimy方 (wfy.wang)")
         self.resize(1180, 780)
 
-        self.default_out_dir = Path(__file__).resolve().parent / "downloads"
+        self.default_out_dir = get_app_base_dir() / "downloads"
         self.default_out_dir.mkdir(parents=True, exist_ok=True)
 
         self.parser = DouyinWebParser(self)

@@ -2,6 +2,7 @@
 
 [![Author](https://img.shields.io/badge/Author-Kimy%E6%96%B9-FE2C55?style=flat-square)](https://wfy.wang)
 [![Website](https://img.shields.io/badge/Website-wfy.wang-25F4EE?style=flat-square)](https://wfy.wang)
+[![Release](https://img.shields.io/github/v/release/fang-td/douyin-downloader?style=flat-square&color=brightgreen&label=Release)](https://github.com/fang-td/douyin-downloader/releases)
 [![GitHub](https://img.shields.io/badge/GitHub-fang--td-181717?style=flat-square&logo=github)](https://github.com/fang-td/douyin-downloader)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 
@@ -26,7 +27,15 @@
 
 ## 🚀 快速开始
 
-### 1. 环境准备
+### 方式一：直接下载免安装绿色版（推荐普通用户）
+
+前往 [**Releases 页面**](https://github.com/fang-td/douyin-downloader/releases) 下载最新的 `DouyinDownloader-v*-win64-portable.zip`（已内置 Python 环境与 FFmpeg），解压后直接双击 **`DouyinDownloader.exe`** 即可使用！
+
+---
+
+### 方式二：从源码运行（适合开发者）
+
+#### 1. 环境准备
 
 - **Python**：建议 `Python 3.10` 及以上版本
 - **FFmpeg**：用于纯音频转码（MP3/WAV/FLAC）与高画质音画合并

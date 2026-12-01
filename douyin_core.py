@@ -9,8 +9,18 @@ from pathlib import Path
 from typing import Callable, Optional
 
 
+def get_app_base_dir() -> Path:
+    """获取程序运行主目录（兼容源码运行与 PyInstaller 打包后的 exe 目录）"""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
+
+
 def _bootstrap_runtime_packages():
     """自动兼容便携版 Python 运行环境（无需硬编码私人目录路径）"""
+    if getattr(sys, "frozen", False):
+        return
+
     env_sp = os.environ.get("DY_SITE_PACKAGES")
     if env_sp and os.path.isdir(env_sp) and env_sp not in sys.path:
         sys.path.insert(0, env_sp)
@@ -24,7 +34,7 @@ def _bootstrap_runtime_packages():
         pass
 
     # 自动探测同级便携运行时目录（如 */_runtime/py3*/Lib/site-packages）
-    here = Path(__file__).resolve().parent
+    here = get_app_base_dir()
     for base in (here, here.parent, here.parent.parent):
         for candidate in base.glob("*/_runtime/py*/Lib/site-packages"):
             c_str = str(candidate)
@@ -34,14 +44,22 @@ def _bootstrap_runtime_packages():
 
 
 def detect_default_ffmpeg() -> Path:
-    """按优先级探测 FFmpeg：环境变量 -> 项目内置 bin -> 系统 PATH -> 同级 vendor 目录"""
+    """按优先级探测 FFmpeg：环境变量 -> exe/项目目录及 _internal/bin -> 系统 PATH -> 同级 vendor 目录"""
     env_ff = os.environ.get("FFMPEG_PATH") or os.environ.get("DY_FFMPEG")
     if env_ff and Path(env_ff).is_file():
         return Path(env_ff)
 
     exe_name = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
-    here = Path(__file__).resolve().parent
-    for local_rel in (here / exe_name, here / "bin" / exe_name, here / "ffmpeg" / exe_name):
+    here = get_app_base_dir()
+    meipass = Path(getattr(sys, "_MEIPASS", here))
+    search_paths = [
+        here / exe_name,
+        here / "bin" / exe_name,
+        here / "ffmpeg" / exe_name,
+        meipass / exe_name,
+        meipass / "bin" / exe_name,
+    ]
+    for local_rel in search_paths:
         if local_rel.is_file():
             return local_rel
 
