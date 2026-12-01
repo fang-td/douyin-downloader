@@ -1,5 +1,10 @@
 # 🎵 Douyin Downloader (抖音无水印视频解析 & 纯音频提取桌面工具)
 
+[![Author](https://img.shields.io/badge/Author-Kimy%E6%96%B9-FE2C55?style=flat-square)](https://wfy.wang)
+[![Website](https://img.shields.io/badge/Website-wfy.wang-25F4EE?style=flat-square)](https://wfy.wang)
+[![GitHub](https://img.shields.io/badge/GitHub-fang--td-181717?style=flat-square&logo=github)](https://github.com/fang-td/douyin-downloader)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+
 基于 **Python + PySide6 (QtWebEngine) + FFmpeg** 构建的抖音桌面端解析下载工具。支持直接粘贴抖音分享口令、短链或网页链接，**免手动配置登录 Cookie**，即可一键下载高清无水印视频或极速提取纯音频。
 
 ---
@@ -72,6 +77,16 @@ douyin-downloader/
 
 ---
 
+## 👨‍💻 作者信息 (Author)
+
+- **Author**：**Kimy方**
+- **个人网站**：[https://wfy.wang](https://wfy.wang)
+- **GitHub**：[@fang-td](https://github.com/fang-td)
+
+如果这个小工具帮到了你，欢迎点一颗 ⭐ **Star** 支持！
+
+---
+
 ## ⚠️ 免责声明
 
 1. 本项目仅供个人学习 Python GUI 开发、网络协议分析与音视频流媒体处理技术交流使用，**请勿用于任何商业用途或大规模自动化抓取**。
@@ -82,4 +97,4 @@ douyin-downloader/
 
 ## 📄 开源协议
 
-本项目基于 [MIT License](./LICENSE) 协议开源。
+本项目基于 [MIT License](./LICENSE) 协议开源 © 2026 [Kimy方](https://wfy.wang)。

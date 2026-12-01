@@ -346,7 +346,7 @@ class MediaDownloadWorker(QThread):
 class DouyinDownloaderGUI(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("抖音无水印视频解析 & 音频提取工具")
+        self.setWindowTitle("抖音无水印视频解析 & 音频提取工具 — By Kimy方 (wfy.wang)")
         self.resize(1180, 780)
 
         self.default_out_dir = Path(__file__).resolve().parent / "downloads"
@@ -522,6 +522,18 @@ class DouyinDownloaderGUI(QMainWindow):
         sub_lbl = QLabel("支持分享口令 / 短链 / 网页直链 / 批量多条解析 | 免 Cookie 无水印直下")
         sub_lbl.setStyleSheet("color: #9AA3BC; font-size: 12px;")
         header_row.addWidget(sub_lbl)
+        header_row.addSpacing(10)
+
+        author_btn = QPushButton("🌐 Kimy方 · wfy.wang")
+        author_btn.setCursor(Qt.PointingHandCursor)
+        author_btn.setToolTip("访问作者个人主页：https://wfy.wang")
+        author_btn.setStyleSheet(
+            "QPushButton { background-color: #202538; border: 1px solid #394264; border-radius: 14px; "
+            "padding: 4px 12px; color: #25F4EE; font-size: 12px; font-weight: bold; } "
+            "QPushButton:hover { background-color: #2A314A; border-color: #FE2C55; color: #FFFFFF; }"
+        )
+        author_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://wfy.wang")))
+        header_row.addWidget(author_btn)
         root_layout.addLayout(header_row)
 
         # 1. 链接输入区
