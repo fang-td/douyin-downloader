@@ -1,0 +1,36 @@
+# Python byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Downloaded media & local outputs
+downloads/
+*.mp4
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.part
+
+# Local binaries (if user drops ffmpeg locally)
+bin/
+ffmpeg/
+ffmpeg.exe
+ffprobe.exe
+ffplay.exe
+
+# Packaging / build artifacts
+build/
+dist/
+*.spec
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
