@@ -525,6 +525,19 @@ class DouyinDownloaderGUI(QMainWindow):
         header_row.addWidget(sub_lbl)
         header_row.addSpacing(10)
 
+        feedback_btn = QPushButton("💬 反馈 / 留言")
+        feedback_btn.setCursor(Qt.PointingHandCursor)
+        feedback_btn.setToolTip("遇到问题、提新功能建议或给作者留言支持")
+        feedback_btn.setStyleSheet(
+            "QPushButton { background-color: #261E2C; border: 1px solid #FE2C55; border-radius: 14px; "
+            "padding: 4px 12px; color: #FF7590; font-size: 12px; font-weight: bold; } "
+            "QPushButton:hover { background-color: #FE2C55; border-color: #FE2C55; color: #FFFFFF; }"
+        )
+        feedback_btn.clicked.connect(
+            lambda: QDesktopServices.openUrl(QUrl("https://github.com/fang-td/douyin-downloader/issues"))
+        )
+        header_row.addWidget(feedback_btn)
+
         author_btn = QPushButton("🌐 Kimy方 · wfy.wang")
         author_btn.setCursor(Qt.PointingHandCursor)
         author_btn.setToolTip("访问作者个人主页：https://wfy.wang")

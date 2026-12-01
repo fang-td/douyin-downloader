@@ -3,6 +3,7 @@
 [![Author](https://img.shields.io/badge/Author-Kimy%E6%96%B9-FE2C55?style=flat-square)](https://wfy.wang)
 [![Website](https://img.shields.io/badge/Website-wfy.wang-25F4EE?style=flat-square)](https://wfy.wang)
 [![Release](https://img.shields.io/github/v/release/fang-td/douyin-downloader?style=flat-square&color=brightgreen&label=Release)](https://github.com/fang-td/douyin-downloader/releases)
+[![Feedback](https://img.shields.io/badge/%F0%9F%92%AC_%E5%8F%8D%E9%A6%88%E4%B8%8E%E7%95%99%E8%A8%80-Issues-FF69B4?style=flat-square)](https://github.com/fang-td/douyin-downloader/issues)
 [![GitHub](https://img.shields.io/badge/GitHub-fang--td-181717?style=flat-square&logo=github)](https://github.com/fang-td/douyin-downloader)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 
@@ -86,13 +87,14 @@ douyin-downloader/
 
 ---
 
-## 👨‍💻 作者信息 (Author)
+## 👨‍💻 作者与交流反馈 (Author & Feedback)
 
 - **Author**：**Kimy方**
 - **个人网站**：[https://wfy.wang](https://wfy.wang)
 - **GitHub**：[@fang-td](https://github.com/fang-td)
+- **问题反馈 / 建议留言**：👉 [**点击这里提交 Issue 留言或功能许愿**](https://github.com/fang-td/douyin-downloader/issues)
 
-如果这个小工具帮到了你，欢迎点一颗 ⭐ **Star** 支持！
+如果这个小工具帮到了你，欢迎点一颗 ⭐ **Star** 或在 Issues / Discussions 里留句话支持一下！
 
 ---
 
