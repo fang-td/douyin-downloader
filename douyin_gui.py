@@ -1146,13 +1146,39 @@ class DouyinDownloaderGUI(QMainWindow):
             self.progress_bar.setFormat("已停止")
 
 
+def _resolve_app_icon() -> Optional[Path]:
+    candidates = [
+        get_app_base_dir() / "assets" / "app_icon.ico",
+        Path(getattr(sys, "_MEIPASS", get_app_base_dir())) / "assets" / "app_icon.ico",
+        Path(__file__).resolve().parent / "assets" / "app_icon.ico",
+    ]
+    for p in candidates:
+        if p.is_file():
+            return p
+    return None
+
+
 def main():
+    # 让 Windows 任务栏显示专属 KF 图标而不是默认 Python 图标
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("wfy.kimy.douyin.downloader")
+        except Exception:
+            pass
+
     # 高分屏自适应缩放
     QApplication.setHighDpiScaleFactorRoundingPolicy(
         Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
     )
     app = QApplication(sys.argv)
+    icon_file = _resolve_app_icon()
+    if icon_file:
+        app.setWindowIcon(QIcon(str(icon_file)))
+
     win = DouyinDownloaderGUI()
+    if icon_file:
+        win.setWindowIcon(QIcon(str(icon_file)))
     win.show()
     sys.exit(app.exec())
 
